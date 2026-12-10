@@ -1,13 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auto RAT</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Auto RAT</h1>
+        <div class="nav-links">
+            <button onclick="showView('generator')">Generator</button>
+            <button onclick="showView('dashboard')">Dashboard</button>
+        </div>
+    </nav>
+
+    <div id="app">
+        <!-- Generator View -->
+        <div id="generator-view" class="view active">
+            <h2>Payload Generator</h2>
+            <input type="file" id="file-input">
+            <button onclick="generatePayload()">Generate</button>
+            <div id="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <h2>Victims</h2>
+            <div id="victims-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
 </html>
