@@ -1,0 +1,58 @@
+/* Simple, clean, dark mode by default */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: #2d2d2d;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+}
+
+.navbar h1 { margin: 0; font-size: 1.5rem; }
+
+.nav-links button {
+    background: none;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.view { display: none; padding: 20px; }
+.view.active { display: block; }
+
+#progress-bar {
+    width: 100%;
+    background-color: #444;
+    height: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #4CAF50;
+    transition: width 0.3s;
+}
+
+.victim-card {
+    background-color: #2d2d2d;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #444;
+}
+
+.status-active { color: #4CAF50; }
+.status-inactive { color: #888; }
