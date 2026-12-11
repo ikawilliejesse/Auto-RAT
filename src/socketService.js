@@ -11,7 +11,8 @@ class SocketService {
   connect(url) {
     if (this.socket) return;
 
-    this.socket = io(url, {
+    // Use the HTTPS URL of your Render Backend here
+    this.socket = io('https://auto-rat-backend.onrender.com', {
       transports: ['websocket'],
       reconnection: true,
       reconnectionDelay: 1000,
