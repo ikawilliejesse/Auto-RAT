@@ -4,36 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auto RAT</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Socket.io Client -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 4px; }
+        .hidden { display: none; }
+        .active-nav { border-bottom: 2px solid #3b82f6; color: #3b82f6; }
+    </style>
 </head>
-<body>
-    <nav class="navbar">
-        <h1>Auto RAT</h1>
-        <div class="nav-links">
-            <button onclick="showView('generator')">Generator</button>
-            <button onclick="showView('dashboard')">Dashboard</button>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 p-4 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-500">Auto RAT</h1>
+            <div class="space-x-4">
+                <button onclick="showPage('generator')" id="nav-generator" class="nav-btn px-4 py-2 hover:text-blue-400 transition">Generator</button>
+                <button onclick="showPage('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 hover:text-blue-400 transition">Dashboard</button>
+                <button onclick="showPage('control')" id="nav-control" class="nav-btn px-4 py-2 hover:text-blue-400 transition hidden">Control</button>
+            </div>
         </div>
     </nav>
 
-    <div id="app">
-        <!-- Generator View -->
-        <div id="generator-view" class="view active">
-            <h2>Payload Generator</h2>
-            <input type="file" id="file-input">
-            <button onclick="generatePayload()">Generate</button>
-            <div id="progress-bar"><div id="progress-fill"></div></div>
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 flex-grow">
+        
+        <!-- Generator Page -->
+        <div id="page-generator" class="page-section max-w-md mx-auto mt-10">
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    Payload Generator
+                </h2>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Upload File (EXE, PDF, IMG)</label>
+                    <input type="file" id="fileInput" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer bg-gray-700 border border-gray-600 rounded-lg p-2"/>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span>Injection Progress</span>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5">
+                        <div id="progressBar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2">
+                    <span>Generate & Send</span>
+                </button>
+                
+                <div id="errorMsg" class="mt-4 text-red-400 text-sm hidden"></div>
+            </div>
         </div>
 
-        <!-- Dashboard View -->
-        <div id="dashboard-view" class="view">
-            <h2>Victims</h2>
-            <div id="victims-list"></div>
+        <!-- Dashboard Page -->
+        <div id="page-dashboard" class="page-section hidden">
+            <h2 class="text-2xl font-bold mb-6">Active Victims</h2>
+            <div id="victimGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Victims will be injected here via JS -->
+                <div class="col-span-full text-center text-gray-500 py-10">Loading victims...</div>
+            </div>
         </div>
-    </div>
 
+        <!-- Control Page -->
+        <div id="page-control" class="page-section hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Control Center</h2>
+                <button onclick="showPage('dashboard')" class="text-sm text-gray-400 hover:text-white">← Back to Dashboard</button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Screen Viewer -->
+                <div class="lg:col-span-2 bg-black rounded-lg overflow-hidden relative h-96 flex items-center justify-center">
+                    <img id="screenImage" src="" alt="Live Screen" class="max-w-full max-h-full object-contain hidden">
+                    <div id="screenLoader" class="text-gray-500">Connecting to stream...</div>
+                </div>
+
+                <!-- Command Center -->
+                <div class="bg-gray-800 p-4 rounded-lg shadow">
+                    <h3 class="font-bold mb-4">Commands</h3>
+                    <div class="flex flex-wrap gap-2" id="commandButtons">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Logic -->
     <script src="app.js"></script>
-    <script>lucide.createIcons();</script>
 </body>
-</html>
+    </html>
