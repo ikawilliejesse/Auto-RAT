@@ -27,15 +27,10 @@
                 
                 <div class="progress-container hidden">
                     <div class="progress-bar" id="progressBar"></div>
+                    <div class="loader-text">Injecting Agent...</div>
                 </div>
                 
                 <button id="generateBtn" onclick="generatePayload()">Inject & Generate</button>
-                
-                <div id="downloadArea" class="hidden">
-                    <a id="downloadLink" href="#" download="injected_payload.exe">
-                        <button class="btn-success"><i class="fa-solid fa-download"></i> Download Payload</button>
-                    </a>
-                </div>
             </div>
         </section>
 
@@ -43,16 +38,54 @@
         <section id="dashboard" class="hidden">
             <div class="header-row">
                 <h3>Active Victims (<span id="victimCount">0</span>)</h3>
-                <button onclick="refreshVictims()"><i class="fa-solid fa-rotate-right"></i></button>
+                <button onclick="refreshVictims()" class="icon-btn"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
             
             <div id="victimList" class="grid">
-                <!-- Victims injected here by JS -->
                 <div class="empty-state">No victims connected yet.</div>
             </div>
         </section>
     </main>
 
-    <script src="app.js"></script>
+    <!-- Send Payload Modal -->
+    <div id="sendModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Injection Complete!</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="download-area">
+                    <a id="downloadLink" href="#" download="injected_payload.exe" class="btn-download">
+                        <i class="fa-solid fa-download"></i> Download File
+                    </a>
+                </div>
+
+                <div class="divider">
+                    <span>OR SEND TO CONTACT</span>
+                </div>
+
+                <div class="send-options">
+                    <label for="contactMethod">Contact Method</label>
+                    <select id="contactMethod" onchange="updateInputPlaceholder()">
+                        <option value="email">Email</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="sms">SMS</option>
+                    </select>
+
+                    <label for="recipientAddress">Recipient Address</label>
+                    <input type="text" id="recipientAddress" placeholder="e.g. victim@example.com">
+
+                    <button class="btn-send" onclick="sendPayloadDirectly()">
+                        <i class="fa-solid fa-paper-plane"></i> Send Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
