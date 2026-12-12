@@ -1,162 +1,42 @@
-/* General Styles */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f4f4f9;
-    color: #333;
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1e1e1e;
+    --primary: #3b82f6;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+    --border: #333;
 }
 
-.dark-mode {
-    background-color: #1a1a1a;
-    color: #e0e0e0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    background-color: #2c3e50;
-    color: white;
-}
+body { background-color: var(--bg-dark); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
+/* Sidebar */
+.sidebar { width: 250px; background: var(--bg-card); border-right: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.sidebar h2 { font-size: 1.5rem; margin-bottom: 20px; color: var(--primary); }
+.nav-btn { background: transparent; border: none; color: var(--text-muted); text-align: left; padding: 12px; cursor: pointer; font-size: 1rem; transition: 0.2s; border-radius: 6px; }
+.nav-btn:hover, .nav-btn.active { background: var(--primary); color: white; }
 
-.nav-links button {
-    background: none;
-    border: none;
-    color: white;
-    margin-right: 15px;
-    cursor: pointer;
-    font-size: 1rem;
-}
+/* Main Content */
+main { flex: 1; padding: 30px; overflow-y: auto; }
+.hidden { display: none !important; }
+.card { background: var(--bg-card); padding: 25px; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid var(--border); }
 
-.theme-toggle button {
-    background: none;
-    border: 1px solid white;
-    color: white;
-    padding: 5px 10px;
-    cursor: pointer;
-}
+/* Inputs & Buttons */
+input[type="file"] { margin: 20px 0; width: 100%; padding: 10px; background: #2d2d2d; border: 1px solid var(--border); color: white; }
+button#generateBtn { width: 100%; padding: 12px; background: var(--primary); border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 4px; }
+.btn-success { background: #10b981; border: none; color: white; padding: 10px 20px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
 
-main {
-    padding: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+/* Progress Bar */
+.progress-container { height: 6px; background: #333; border-radius: 3px; margin: 15px 0; overflow: hidden; }
+.progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
 
-.hidden {
-    display: none;
-}
-
-/* Upload & Progress */
-.upload-container {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.dark-mode .upload-container {
-    background: #333;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 10px;
-    background-color: #ddd;
-    border-radius: 5px;
-    margin: 15px 0;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background-color: #3498db;
-    transition: width 0.3s ease;
-}
-
-#generate-btn {
-    background-color: #3498db;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-}
-
-/* Grid Layout */
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
-}
-
-.victim-card {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.dark-mode .victim-card {
-    background: #333;
-}
-
-.victim-card:hover {
-    transform: translateY(-5px);
-}
-
-.status-dot {
-    height: 10px;
-    width: 10px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 5px;
-}
-
-.active { background-color: #2ecc71; }
-.inactive { background-color: #95a5a6; }
-
-/* Control Page */
-.control-layout {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
-}
-
-.screen-viewer {
-    background: black;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    border-radius: 8px;
-}
-
-.command-center button {
-    display: block;
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 10px;
-    background-color: #2c3e50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-@media (max-width: 768px) {
-    .control-layout {
-        grid-template-columns: 1fr;
-    }
-}
+/* Dashboard Grid */
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+.victim-card { background: var(--bg-card); padding: 15px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.victim-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+.green { background: #10b981; }
+.gray { background: #6b7280; }
+.empty-state { grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px; }
