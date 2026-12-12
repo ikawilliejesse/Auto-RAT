@@ -4,361 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auto RAT</title>
-    <style>
-        /* --- CSS Styles (No Frameworks) --- */
-        :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-main: #ffffff;
-            --text-muted: #aaaaaa;
-            --accent: #3b82f6; /* Blue */
-            --accent-hover: #2563eb;
-            --border: #333333;
-            --success: #22c55e;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 20px;
-        }
-
-        nav h1 {
-            margin: 0;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .nav-links button {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1rem;
-            margin-left: 15px;
-            padding: 5px 10px;
-            transition: color 0.2s;
-        }
-
-        .nav-links button:hover, .nav-links button.active {
-            color: var(--text-main);
-        }
-
-        /* Views */
-        .view {
-            display: none; /* Hidden by default */
-            animation: fadeIn 0.3s ease-in-out;
-        }
-
-        .view.active {
-            display: block; /* Show active view */
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Cards & Inputs */
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        h2 { margin-top: 0; }
-
-        input[type="file"] {
-            width: 100%;
-            padding: 10px;
-            background: #2a2a2a;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        button.primary-btn {
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1rem;
-            width: 100%;
-            transition: background 0.2s;
-        }
-
-        button.primary-btn:hover {
-            background-color: var(--accent-hover);
-        }
-
-        button.primary-btn:disabled {
-            background-color: #555;
-            cursor: not-allowed;
-        }
-
-        /* Progress Bar */
-        .progress-container {
-            height: 6px;
-            background-color: #333;
-            border-radius: 3px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background-color: var(--accent);
-            width: 0%;
-            transition: width 0.1s linear;
-        }
-
-        /* Dashboard Grid */
-        .victim-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .victim-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            padding: 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        .victim-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .status-dot {
-            height: 10px;
-            width: 10px;
-            background-color: #ccc;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 8px;
-        }
-
-        .status-dot.online { background-color: var(--success); }
-
-        /* Control Panel */
-        .control-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media (min-width: 768px) {
-            .control-layout {
-                grid-template-columns: 2fr 1fr;
-            }
-        }
-
-        .screen-viewer {
-            background-color: #000;
-            aspect-ratio: 16/9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-
-        .command-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .cmd-btn {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 8px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .cmd-btn:hover {
-            background-color: #333;
-        }
-
-        .cmd-btn.pinned {
-            background-color: rgba(59, 130, 246, 0.2);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .back-btn {
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            margin-bottom: 10px;
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-<div class="container">
-    <!-- Header / Nav -->
-    <nav>
-        <h1>Auto RAT</h1>
-        <div class="nav-links">
-            <button onclick="switchView('generator')" id="nav-gen" class="active">Generator</button>
-            <button onclick="switchView('dashboard')" id="nav-dash">Dashboard</button>
-        </div>
-    </nav>
-
-    <!-- VIEW 1: Generator -->
-    <div id="generator" class="view active">
-        <div class="card">
-            <h2>Payload Generator</h2>
-            <label style="display:block; margin-bottom:10px; color:var(--text-muted)">Upload any file (EXE, PDF, IMG)</label>
-            
-            <input type="file" id="fileInput">
-            
-            <div class="progress-container">
-                <div class="progress-bar" id="progressBar"></div>
-            </div>
-
-            <button class="primary-btn" id="generateBtn" onclick="handleGenerate()">Generate Payload</button>
-        </div>
+    <div class="sidebar">
+        <h2><i class="fa-solid fa-network-wired"></i> AutoRAT</h2>
+        <button onclick="showSection('generator')" class="nav-btn active"><i class="fa-solid fa-file-arrow-up"></i> Generator</button>
+        <button onclick="showSection('dashboard')" class="nav-btn"><i class="fa-solid fa-users-viewfinder"></i> Dashboard</button>
     </div>
 
-    <!-- VIEW 2: Dashboard -->
-    <div id="dashboard" class="view">
-        <h2>Active Victims</h2>
-        <div class="victim-grid" id="victimList">
-            <!-- Victims injected here via JS -->
-            <div class="victim-card" onclick="openControl('Victim-Alpha')">
-                <h3>Victim-Alpha <span class="status-dot online"></span></h3>
-                <p style="font-size:0.8rem; color:#888;">Windows 10 • Last seen: Now</p>
-            </div>
-            <div class="victim-card" onclick="openControl('Victim-Beta')">
-                <h3>Victim-Beta <span class="status-dot"></span></h3>
-                <p style="font-size:0.8rem; color:#888;">macOS 12 • Last seen: 2 mins ago</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEW 3: Control Panel -->
-    <div id="control" class="view">
-        <button class="back-btn" onclick="switchView('dashboard')">← Back to Dashboard</button>
-        
-        <div class="control-layout">
-            <!-- Left: Screen -->
+    <main>
+        <!-- Generator Section -->
+        <section id="generator" class="active-section">
             <div class="card">
-                <div class="screen-viewer">
-                    <span style="color: #555;">Live Screen Feed (Simulated)</span>
+                <h3>Payload Generator</h3>
+                <p>Upload an EXE or PDF. We inject the agent automatically.</p>
+                
+                <input type="file" id="fileInput" accept=".exe,.pdf,.png,.docx">
+                
+                <div class="progress-container hidden">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <button id="generateBtn" onclick="generatePayload()">Inject & Generate</button>
+                
+                <div id="downloadArea" class="hidden">
+                    <a id="downloadLink" href="#" download="injected_payload.exe">
+                        <button class="btn-success"><i class="fa-solid fa-download"></i> Download Payload</button>
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <!-- Right: Commands -->
-            <div class="card">
-                <h3>Command Center</h3>
-                <div class="command-list">
-                    <button class="cmd-btn pinned" onclick="sendCmd('Screenshot')">📷 Screenshot</button>
-                    <button class="cmd-btn pinned" onclick="sendCmd('Keylogger')">⌨️ Keylogger</button>
-                    <button class="cmd-btn" onclick="sendCmd('File Download')">💾 File Download</button>
-                    <button class="cmd-btn" onclick="sendCmd('Shutdown')">⚡ Shutdown</button>
-                </div>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="hidden">
+            <div class="header-row">
+                <h3>Active Victims (<span id="victimCount">0</span>)</h3>
+                <button onclick="refreshVictims()"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    // --- JavaScript Logic ---
-
-    // 1. View Switching
-    function switchView(viewName) {
-        // Hide all views
-        document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.nav-links button').forEach(el => el.classList.remove('active'));
-
-        // Show selected view
-        document.getElementById(viewName).classList.add('active');
-        
-        // Update Nav State
-        if(viewName === 'generator') document.getElementById('nav-gen').classList.add('active');
-        if(viewName === 'dashboard') document.getElementById('nav-dash').classList.add('active');
-    }
-
-    function openControl(victimId) {
-        console.log("Opening control for:", victimId);
-        switchView('control');
-        // Here you would load specific data for this victim
-    }
-
-    // 2. Generator Logic
-    const progressBar = document.getElementById('progressBar');
-    const generateBtn = document.getElementById('generateBtn');
-    const fileInput = document.getElementById('fileInput');
-
-    function handleGenerate() {
-        if (!fileInput.files.length) {
-            alert("Please select a file first.");
-            return;
-        }
-
-        let progress = 0;
-        generateBtn.disabled = true;
-        generateBtn.innerText = "Injecting...";
-
-        const interval = setInterval(() => {
-            progress += 10;
-            progressBar.style.width = progress + '%';
             
-            if (progress >= 100) {
-                clearInterval(interval);
-                generateBtn.innerText = "Done!";
-                setTimeout(() => {
-                    alert("Payload generated successfully!");
-                    generateBtn.disabled = false;
-                    generateBtn.innerText = "Generate Payload";
-                    progressBar.style.width = '0%';
-                    fileInput.value = ''; // Reset
-                }, 500);
-            }
-        }, 100);
-    }
+            <div id="victimList" class="grid">
+                <!-- Victims injected here by JS -->
+                <div class="empty-state">No victims connected yet.</div>
+            </div>
+        </section>
+    </main>
 
-    // 3. Command Logic
-    function sendCmd(cmd) {
-        console.log(`Sending command: ${cmd}`);
-        alert(`Command '${cmd}' sent to victim.`);
-    }
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
