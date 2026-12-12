@@ -144,4 +144,4 @@ function sendPayloadDirectly() {
         btn.innerHTML = originalText;
         btn.disabled = false;
     }, 1500);
-                            }
+}
